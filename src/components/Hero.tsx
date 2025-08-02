@@ -115,7 +115,7 @@ const Hero = () => {
             <div className="text-sm text-muted-foreground">Projects Delivered</div>
           </div>
           <div className="text-center">
-            <div className="text-3xl font-bold text-primary mb-1">100%</div>
+            <div className="text-3xl font-bold text-foreground mb-1">100%</div>
             <div className="text-sm text-muted-foreground">Client Satisfaction</div>
           </div>
         </div>
