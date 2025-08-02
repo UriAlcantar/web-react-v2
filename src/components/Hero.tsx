@@ -33,7 +33,7 @@ const Hero = () => {
           <h1 className="text-6xl md:text-7xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
             Uri Alcantar
           </h1>
-          <h2 className="text-2xl md:text-3xl text-primary mb-6 font-medium">
+          <h2 className="text-2xl md:text-3xl text-foreground mb-6 font-medium">
             Senior Frontend Developer
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed">
