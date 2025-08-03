@@ -2,6 +2,8 @@ import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Code2, Smartphone, Globe, Database, Wrench, Users } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { translations } from "@/translations";
 
 const skillCategories = [
   {
@@ -69,15 +71,18 @@ const certifications = [
 ];
 
 const Skills = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section className="py-20 px-6 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-            Skills & Expertise
+            {t.sections.skills.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A comprehensive skill set built through years of hands-on experience and continuous learning
+            {t.sections.skills.subtitle}
           </p>
         </div>
 

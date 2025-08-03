@@ -2,6 +2,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, Smartphone, Globe, Heart } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { translations } from "@/translations";
 
 const projects = [
   {
@@ -52,15 +54,18 @@ const projects = [
 ];
 
 const Projects = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section className="py-20 px-6 bg-background">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-            Featured Projects
+            {t.sections.projects.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A showcase of applications I've built for leading companies, focusing on user experience and technical excellence
+            {t.sections.projects.subtitle}
           </p>
         </div>
 
@@ -122,7 +127,7 @@ const Projects = () => {
                     className="flex-1 border-primary/30 text-primary hover:bg-primary/10 transition-all duration-300"
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
-                    Details
+                    {t.sections.projects.viewProject}
                   </Button>
                   <Button 
                     variant="outline" 
@@ -146,7 +151,7 @@ const Projects = () => {
               and custom web applications built with modern technologies.
             </p>
             <Button className="bg-gradient-primary hover:opacity-90 text-primary-foreground shadow-glow">
-              View Complete Portfolio
+              {t.sections.projects.viewAll}
             </Button>
           </Card>
         </div>

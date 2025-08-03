@@ -1,24 +1,29 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin, Download, Linkedin, Github, Globe } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { translations } from "@/translations";
 
 const Contact = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section className="py-20 px-6 bg-muted/30">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-            Let's Work Together
+            {t.sections.contact.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to bring your next project to life? Let's discuss how I can help you build something amazing.
+            {t.sections.contact.subtitle}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {/* Contact Information */}
           <Card className="p-8 bg-gradient-card backdrop-blur-sm border-border/50 shadow-card animate-fade-in">
-            <h3 className="text-2xl font-bold text-foreground mb-6">Get In Touch</h3>
+            <h3 className="text-2xl font-bold text-foreground mb-6">{t.sections.contact.title}</h3>
             
             <div className="space-y-6">
               <a 
@@ -29,8 +34,8 @@ const Contact = () => {
                   <Mail className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <div className="font-medium text-foreground">Email</div>
-                  <div className="text-sm">alcantar.uri.j@gmail.com</div>
+                  <div className="font-medium text-foreground">{t.sections.contact.email}</div>
+                  <div className="text-sm">{t.contact.email}</div>
                 </div>
               </a>
 
@@ -43,7 +48,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <div className="font-medium text-foreground">Phone</div>
-                  <div className="text-sm">+52 618 801 2281</div>
+                  <div className="text-sm">{t.contact.phone}</div>
                 </div>
               </a>
 
@@ -52,8 +57,8 @@ const Contact = () => {
                   <MapPin className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <div className="font-medium text-foreground">Location</div>
-                  <div className="text-sm">Available for Remote Work</div>
+                  <div className="font-medium text-foreground">{t.sections.contact.location}</div>
+                  <div className="text-sm">{t.sections.contact.available}</div>
                 </div>
               </div>
             </div>
@@ -116,7 +121,7 @@ const Contact = () => {
                   size="lg"
                 >
                   <Mail className="w-5 h-5 mr-2" />
-                  Send Message
+                  {t.sections.contact.send}
                 </Button>
                 
                 <Button 
@@ -125,13 +130,13 @@ const Contact = () => {
                   size="lg"
                 >
                   <Download className="w-5 h-5 mr-2" />
-                  Download Resume
+                  {t.hero.downloadCV}
                 </Button>
               </div>
 
               <div className="text-center pt-4">
                 <p className="text-sm text-muted-foreground">
-                  Available for freelance projects and full-time opportunities
+                  {t.sections.contact.available}
                 </p>
               </div>
             </div>

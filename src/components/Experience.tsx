@@ -1,11 +1,13 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Building2, Calendar, MapPin } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { translations } from "@/translations";
 
 const experiences = [
   {
-    company: "Nybbla Group",
-    position: "Frontend Developer",
+    company: "Nybble Group",
+    position: "Senior Frontend Developer",
     period: "2021 - Present",
     location: "Remote",
     description: "Developing Ionic applications and mobile applications using Angular, React and Ionic, implementing RESTful API for seamless front-end/back-end integration.",
@@ -15,12 +17,14 @@ const experiences = [
       "Implemented GTM services for analytics",
       "Used Git and GitHub for version control"
     ],
-    technologies: ["Angular", "React", "Ionic", "RESTful API", "WCAG", "GTM"],
+    technologies: ["Angular", "React", "Ionic", "RESTful API", "WCAG", "GTM", "Clean Architecture", "MVP", "Unit Tests", "CI/CD", "Git", "GitHub", 
+      "CYPRESS", "Karma", "Jasmine", "Jest"
+    ],
     current: true
   },
   {
-    company: "Kammtech",
-    position: "Software Developer",
+    company: "Hummantech",
+    position: "Senior Software Developer",
     period: "2021",
     location: "Remote",
     description: "Created and developed Aune's oncology healthcare app, designing and implementing features, managing production builds and deployments.",
@@ -37,7 +41,7 @@ const experiences = [
     company: "NTT Data",
     position: "Software Developer",
     period: "2019 - 2021",
-    location: "Remote",
+    location: "Monterrey Nuevo Leon, Mexico",
     description: "Developed cross-platform B2B mobile app with Ionic, integrated with Azure hosted API, and published on App Store and Google Play.",
     achievements: [
       "Developed cross-platform B2B mobile application",
@@ -51,15 +55,18 @@ const experiences = [
 ];
 
 const Experience = () => {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section className="py-20 px-6 bg-background">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-            Professional Experience
+            {t.sections.experience.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Over 6 years of experience building scalable applications and leading technical initiatives
+            {t.sections.experience.subtitle}
           </p>
         </div>
 
@@ -79,7 +86,7 @@ const Experience = () => {
                     </h3>
                     {exp.current && (
                       <Badge className="bg-primary/20 text-primary border-primary/30">
-                        Current
+                        {t.sections.experience.current}
                       </Badge>
                     )}
                   </div>
@@ -118,7 +125,7 @@ const Experience = () => {
               </div>
 
               <div>
-                <h5 className="font-semibold text-foreground mb-3">Technologies:</h5>
+                <h5 className="font-semibold text-foreground mb-3">{t.sections.projects.technologies}:</h5>
                 <div className="flex flex-wrap gap-2">
                   {exp.technologies.map((tech) => (
                     <Badge 
